@@ -1,6 +1,8 @@
 # Script triển khai
 
-Các điểm chạy dự kiến gồm `prepare_data.py` để lập manifest, `build_templates.py` để chuẩn hóa các mẫu đã gán nhãn và `evaluate.py` để chấm kết quả phát hiện, đọc ký tự và toàn pipeline.
+`train_yolo.py` chuẩn bị các tập dữ liệu, huấn luyện YOLO từ đầu và xuất trọng số, cấu hình cùng bảng kết quả. `prepare_ocr.py` tạo ảnh cắt và CSV để gán nhãn thủ công khi triển khai OCR.
+
+Chạy các lệnh từ gốc `CuoiKy`. Lượt train mới mặc định ghi vào `results/yolo_scratch/`. Model đang dùng trong app nằm ở `models/yolo/best.pt`, với tham số dự đoán trong `models/yolo/config.json`. Log lượt train đã hoàn tất được giữ trong `results/yolo/` và có thể chứa đường dẫn workspace tại thời điểm huấn luyện.
 
 ## Chuẩn bị dữ liệu đọc biển
 

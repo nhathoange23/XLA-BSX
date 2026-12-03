@@ -114,9 +114,8 @@ def main():
     args = parser.parse_args()
     if args.limit < 1:
         parser.error('--limit phải lớn hơn 0.')
-    roots = (PROJECT / DATASET_NAME, PROJECT.parent / 'CuoiKy' / DATASET_NAME)
-    root = args.dataset or next((path for path in roots if path.is_dir()), None)
-    if root is None:
+    root = args.dataset or PROJECT / DATASET_NAME
+    if not root.is_dir():
         parser.error('Đặt --dataset trỏ tới thư mục có images và labels.')
     output = args.output or PROJECT / 'outputs' / 'ocr_review' / f'{args.split}_{args.method}'
     if output.exists():

@@ -1,13 +1,14 @@
 /License Plate Detection Dataset/
-/eda_report_bundle/*
-!/eda_report_bundle/report_vi.md
-!/eda_report_bundle/pixel_duplicate_groups.csv
-!/eda_report_bundle/dhash_candidates.csv
+/results/eda/*
+!/results/eda/report_vi.md
+!/results/eda/pixel_duplicate_groups.csv
+!/results/eda/dhash_candidates.csv
+/results/svm/
+/results/yolo_*/
 .ipynb_checkpoints/
 __pycache__/
 .venv/
 .env
 /outputs/
-/data/templates/
-/data/gate_samples/
+/outputs/ocr_review/
 *.sqlite3

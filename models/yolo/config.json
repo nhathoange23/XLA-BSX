@@ -1,5 +1,5 @@
 {
-  "weights": "train/weights/best.pt",
+  "weights": "best.pt",
   "imgsz": 640,
   "iou_nms": 0.45,
   "max_det": 5,

@@ -110,11 +110,9 @@ def write_rows(path, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    default_dataset = PROJECT.parent / 'CuoiKy' / 'License Plate Detection Dataset'
-    local_dataset = PROJECT / default_dataset.name
     parser.add_argument('--dataset', type=Path,
-                        default=local_dataset if local_dataset.is_dir() else default_dataset)
-    parser.add_argument('--output', type=Path, default=PROJECT / 'outputs' / 'yolo_scratch')
+                        default=PROJECT / 'License Plate Detection Dataset')
+    parser.add_argument('--output', type=Path, default=PROJECT / 'results' / 'yolo_scratch')
     parser.add_argument('--epochs', type=int, default=20)
     parser.add_argument('--imgsz', type=int, default=640)
     parser.add_argument('--batch', type=int, default=12)

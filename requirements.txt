@@ -1,4 +1,5 @@
 numpy
+pillow
 opencv-python
 streamlit
 ultralytics==8.3.235

@@ -1,1 +1,1 @@
-"""Các bước nhận diện biển số và lưu lượt xe."""
+"""Phát hiện biển số và các phép xử lý ảnh phục vụ thí nghiệm."""

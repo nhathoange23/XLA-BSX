@@ -14,12 +14,12 @@
 
 | Bài giảng trong `Materials` | Áp dụng trong dự án |
 |---|---|
-| [4. Histograms](../Materials/4.Histograms.pdf) | Thử cân bằng histogram trên crop tối hoặc ít tương phản. |
-| [6. Segmentation](../Materials/6.Segmentation.pdf) | Ngưỡng Otsu làm mặc định để tách ký tự khỏi nền, ngưỡng cục bộ để thử với ảnh sáng không đều. |
-| [7. Morphological](../Materials/7.Morphological.pdf) | Phép đóng gom biên thành vùng ứng viên. Phép mở nhẹ có thể lọc nhiễu trên mask ký tự. |
-| [8. Linear Processing Filtering](../Materials/8.LinearProcessingFiltering.pdf) | Lọc Gaussian trước khi tìm biên. |
-| [9. Template Matching](../Materials/9.TemplateMatching.pdf) | So ký tự đã chuẩn hóa với mẫu tự tạo bằng sai số bình phương trung bình (MSE). |
-| [11. Edge Detection](../Materials/11.EdgeDetection.pdf) | So sánh Sobel và Canny để tìm vùng biển. Dùng Hough để thử ước lượng cạnh khi cần chỉnh nghiêng. |
+| [4. Histograms](../../Materials/4.Histograms.pdf) | Thử cân bằng histogram trên crop tối hoặc ít tương phản. |
+| [6. Segmentation](../../Materials/6.Segmentation.pdf) | Ngưỡng Otsu làm mặc định để tách ký tự khỏi nền, ngưỡng cục bộ để thử với ảnh sáng không đều. |
+| [7. Morphological](../../Materials/7.Morphological.pdf) | Phép đóng gom biên thành vùng ứng viên. Phép mở nhẹ có thể lọc nhiễu trên mask ký tự. |
+| [8. Linear Processing Filtering](../../Materials/8.LinearProcessingFiltering.pdf) | Lọc Gaussian trước khi tìm biên. |
+| [9. Template Matching](../../Materials/9.TemplateMatching.pdf) | So ký tự đã chuẩn hóa với mẫu tự tạo bằng sai số bình phương trung bình (MSE). |
+| [11. Edge Detection](../../Materials/11.EdgeDetection.pdf) | So sánh Sobel và Canny để tìm vùng biển. Dùng Hough để thử ước lượng cạnh khi cần chỉnh nghiêng. |
 
 ```text
 OFFLINE · Chuẩn bị dữ liệu, mẫu ký tự và đánh giá
@@ -39,8 +39,8 @@ ONLINE · Ghi nhận xe qua cổng
 
 ### 2.1. Chuẩn bị dữ liệu
 
-1. Dùng [notebook EDA](kham-pha-dataset.ipynb) và [báo cáo EDA](eda_report_bundle/report_vi.md) làm đầu vào. Số liệu gốc gồm 8.259 ảnh và 8.452 hộp, chia thành 6.607 ảnh train, 814 val và 838 test. Nhãn hiện có là tọa độ khung của một lớp. Dùng `license_plate` làm tên lớp trong dự án sau khi đối chiếu mẫu.
-2. Kiểm tra bốn nhóm trùng pixel trong [bảng ảnh trùng](eda_report_bundle/pixel_duplicate_groups.csv), đặc biệt `images/train/quandoi64.jpg` và `images/val/quandoi50.jpg`. Đối chiếu nhãn trước khi giữ một bản. Với cặp train/val, ưu tiên giữ bản val nếu nhãn tương đương. Soát thêm ứng viên gần trùng từ `dhash_candidates.csv`. Giữ nguyên bộ ảnh gốc, ghi lý do giữ hoặc loại trong manifest.
+1. Dùng [notebook EDA](../notebooks/kham-pha-dataset.ipynb) và [báo cáo EDA](../results/eda/report_vi.md) làm đầu vào. Số liệu gốc gồm 8.259 ảnh và 8.452 hộp, chia thành 6.607 ảnh train, 814 val và 838 test. Nhãn hiện có là tọa độ khung của một lớp. Dùng `license_plate` làm tên lớp trong dự án sau khi đối chiếu mẫu.
+2. Kiểm tra bốn nhóm trùng pixel trong [bảng ảnh trùng](../results/eda/pixel_duplicate_groups.csv), đặc biệt `images/train/quandoi64.jpg` và `images/val/quandoi50.jpg`. Đối chiếu nhãn trước khi giữ một bản. Với cặp train/val, ưu tiên giữ bản val nếu nhãn tương đương. Soát thêm ứng viên gần trùng từ `dhash_candidates.csv`. Giữ nguyên bộ ảnh gốc, ghi lý do giữ hoặc loại trong manifest.
 3. Xuất `split_manifest.csv` gồm `image_path, label_path, split, group_id, include, reason`. Kiểm tra mọi ảnh được dùng đọc được, mỗi nhãn ghép đúng ảnh và mỗi nhóm trùng đã xác nhận chỉ xuất hiện ở một split. Báo cáo lại số ảnh và hộp sau khi lọc.
 4. Gán thử chuỗi biển thật cho 30 vùng biển từ val. Sau đó mở rộng lên khoảng 100–150 vùng biển đọc được, gồm val để chọn cấu hình và test để chấm điểm cuối. Lưu `image_path, plate_id, bbox_xyxy, plate_text, layout, readable, condition` trong `ocr_labels.csv`. Với biển không đọc được bằng mắt, ghi `readable=false` và thống kê riêng. Kiểm tra lại nhãn nhập tay trước khi khóa tập test.
 5. Thu thêm khoảng 30–50 ảnh cổng hoặc xe không lộ biển, kiểm tra thủ công để xác nhận ảnh âm tính. Nếu có thể, chụp thêm một nhóm ảnh có biển tại cổng để kiểm tra chênh lệch giữa dataset và môi trường demo. Tách riêng các ảnh dùng để chỉnh cấu hình và các ảnh dùng để chấm.
@@ -55,11 +55,11 @@ ONLINE · Ghi nhận xe qua cổng
 
 Lọc ứng viên theo diện tích tương đối, độ chữ nhật và hai khoảng tỷ lệ rộng/cao cho biển một dòng và hai dòng. Gộp ứng viên trùng vùng theo IoU để tránh hiện một biển nhiều lần. Lưu kernel, ngưỡng biên và tham số lọc đã chọn trên val. Quy đổi tọa độ về ảnh gốc nếu có resize, giới hạn tọa độ trong biên và loại hộp rỗng. Chọn nhánh tích hợp bằng kết quả val và thời gian chạy trên máy demo.
 
-Huấn luyện bộ lọc SVM tuyến tính trong [notebook HOG + SVM](train-svm-detector.ipynb). Trên train, dùng nhãn khung thật và ứng viên có IoU ≥ 0,5 làm ví dụ dương, ứng viên có IoU ≤ 0,2 làm ví dụ âm. Mỗi vùng được biểu diễn bằng histogram hướng gradient. Dùng val chọn `C` và ngưỡng điểm SVM theo F1. Chấm Sobel và Sobel + SVM trên cùng ảnh test với cùng vùng ứng viên để đo thay đổi precision và recall.
+Huấn luyện bộ lọc SVM tuyến tính trong [notebook HOG + SVM](../notebooks/train-svm-detector.ipynb). Trên train, dùng nhãn khung thật và ứng viên có IoU ≥ 0,5 làm ví dụ dương, ứng viên có IoU ≤ 0,2 làm ví dụ âm. Mỗi vùng được biểu diễn bằng histogram hướng gradient. Dùng val chọn `C` và ngưỡng điểm SVM theo F1. Chấm Sobel và Sobel + SVM trên cùng ảnh test với cùng vùng ứng viên để đo thay đổi precision và recall.
 
-[Notebook tối ưu](optimize-svm-detector.ipynb) tăng độ phủ bằng nhiều kích thước kernel kết hợp Sobel, Canny và phép black-hat. Notebook huấn luyện lại trên các vùng do cấu hình mới sinh, sau đó khử khung trùng theo điểm SVM. Kết quả đo cả độ phủ trước lọc và chất lượng detector sau lọc.
+[Notebook tối ưu](../notebooks/optimize-svm-detector.ipynb) tăng độ phủ bằng nhiều kích thước kernel kết hợp Sobel, Canny và phép black-hat. Notebook huấn luyện lại trên các vùng do cấu hình mới sinh, sau đó khử khung trùng theo điểm SVM. Kết quả đo cả độ phủ trước lọc và chất lượng detector sau lọc.
 
-[Notebook hồi quy khung](refine-svm-detector.ipynb) đưa đặc trưng HOG vào hồi quy Ridge để chỉnh vị trí và kích thước của vùng ứng viên. Cách này dựa trên ý tưởng chỉnh khung trong R-CNN và học từ nhãn `train` của dự án. [Bài báo R-CNN](https://arxiv.org/abs/1311.2524)
+[Notebook hồi quy khung](../notebooks/refine-svm-detector.ipynb) đưa đặc trưng HOG vào hồi quy Ridge để chỉnh vị trí và kích thước của vùng ứng viên. Cách này dựa trên ý tưởng chỉnh khung trong R-CNN và học từ nhãn `train` của dự án. [Bài báo R-CNN](https://arxiv.org/abs/1311.2524)
 
 Thử thêm YOLOv8n để so sánh khả năng tìm biển trực tiếp trên ảnh. Script `scripts/train_yolo.py` khởi tạo kiến trúc từ YAML, huấn luyện từ đầu trên GPU, chọn ngưỡng theo F1 của `val` rồi chấm trên cùng `test` với SVM. Kiến trúc tham khảo từ dự án nhận diện biển Việt Nam. [Vietnamese ALPR System](https://github.com/TuanNghiaFunPie/vietnamese-alpr-system)
 
@@ -108,16 +108,18 @@ Chọn cấu hình bằng val rồi mới chấm test. Chốt mục tiêu độ 
 
 ```text
 CuoiKy/
-├── License Plate Detection Dataset/  # Dữ liệu gốc
-├── eda_report_bundle/                # Kết quả EDA hiện có
-├── data/                            # Manifest, nhãn biển, bộ mẫu train và ảnh kiểm thử bổ sung
-├── configs/                         # Cấu hình dữ liệu và tham số đã chốt
-├── scripts/                         # Chuẩn bị dữ liệu, tạo bộ mẫu, đánh giá
-├── src/                             # Phát hiện, tiền xử lý, tách ký tự, so khớp và lưu lượt xe
-├── outputs/                         # Số liệu, ảnh trung gian và ảnh lỗi
-├── app.py                           # Giao diện Streamlit
-├── requirements.txt
-└── README.md                        # Hướng dẫn cài đặt, chạy và tái lập kết quả
+├── app.py                           # Giao diện ảnh và video
+├── models/yolo/                     # Model và cấu hình app
+├── src/                             # YOLO, video và xử lý ảnh
+├── notebooks/                       # EDA và thí nghiệm
+├── scripts/                         # Huấn luyện và chuẩn bị dữ liệu
+├── results/                         # Kết quả YOLO, SVM và EDA
+├── docs/                            # Kế hoạch dự án
+├── outputs/                         # Dữ liệu tạm
+├── License Plate Detection Dataset/ # Dữ liệu gốc
+├── requirements.txt                # Thư viện chạy app
+├── requirements-train.txt          # Thư viện train và notebook
+└── README.md
 ```
 
 **Bắt đầu:** lập manifest và xử lý ảnh trùng, cắt bộ mẫu ký tự từ train rồi gán chuỗi cho 30 biển val. Dùng khung nhãn của 30 biển này để thử Otsu, tách dòng và so khớp mẫu. Lưu ảnh crop, mask, khung ký tự và điểm MSE để phân biệt lỗi tách ký tự với lỗi so khớp.
